@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMAX – Premium Cinema Experience</title>
+    <meta name="description" content="Đặt vé xem phim cao cấp tại CINEMAX. Trải nghiệm điện ảnh đẳng cấp thế giới.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Inter:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ PRELOADER -->
+<div id="preloader">
+    <div class="flash-container">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1920&q=80" class="flash-img" id="flash-1">
+        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1920&q=80" class="flash-img" id="flash-2">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1920&q=80" class="flash-img" id="flash-3">
+    </div>
+    <div class="stars-container" id="stars-container">
+        <div class="star-particle" id="star-top"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="star-particle" id="star-bottom"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="star-particle" id="star-left"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="star-particle" id="star-right"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="star-logo">CINEMAX</div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ MAIN APP -->
+<div id="app" class="hidden">
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a class="nav-logo" href="#" onclick="showPage('home')">CINEMAX</a>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('home')" class="nav-link">PHIM ĐANG CHIẾU</a>
+            <a href="#" onclick="requireAuth('tickets')" class="nav-link" id="nav-tickets-link" style="display:none">VÉ CỦA TÔI</a>
+            <a href="#" onclick="showAdminPage()" class="nav-link" id="nav-admin-link" style="display:none">QUẢN TRỊ</a>
+            <div class="nav-auth" id="nav-auth-area">
+                <button class="btn-nav-login" id="nav-login-btn" onclick="openModal('modal-login')">ĐĂNG NHẬP</button>
+                <button class="btn-nav-register" id="nav-register-btn" onclick="openModal('modal-register')">ĐĂNG KÝ</button>
+            </div>
+            <div class="nav-user hidden" id="nav-user-area">
+                <span class="nav-username" id="nav-username">User</span>
+                <button class="btn-nav-logout" onclick="logout()">ĐĂNG XUẤT</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════ PAGE: HOME ══════════════ -->
+    <div id="page-home" class="page active">
+        <!-- HERO -->
+        <section class="hero" id="hero-section">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1920&q=80" alt="Cinema Hero" id="hero-img">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <p class="hero-eyebrow">NOW SHOWING</p>
+                <h1 class="hero-title" id="hero-title">INTERSTELLAR</h1>
+                <p class="hero-desc" id="hero-desc">The end of Earth will not be the end of us.</p>
+                <div class="hero-meta" id="hero-meta">
+                    <span class="hero-badge">PG-13</span>
+                    <span class="hero-badge">169 phút</span>
+                    <span class="hero-badge">Sci-Fi</span>
+                </div>
+                <button class="btn-hero" id="hero-cta" onclick="handleHeroBook()">ĐẶT VÉ NGAY</button>
+            </div>
+            <div class="hero-scroll-hint">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- MOVIE SECTION -->
+        <section class="section-movies" id="movies-section">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2 class="section-title">Phim Đang Chiếu</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="movie-grid" id="movie-grid">
+                <!-- Loaded by JS -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-logo">CINEMAX</div>
+            <p class="footer-tagline">Trải nghiệm điện ảnh đẳng cấp</p>
+            <p class="footer-copy">&copy; 2026 CINEMAX. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- ══════════════ PAGE: SHOWTIMES ══════════════ -->
+    <div id="page-showtimes" class="page">
+        <div class="page-inner">
+            <button class="btn-back" onclick="showPage('home')">← Quay lại</button>
+            <div class="page-movie-header" id="showtime-movie-header"></div>
+            <h2 class="page-subtitle">Chọn Suất Chiếu</h2>
+            <div class="showtime-grid" id="showtime-grid">
+                <!-- Loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ PAGE: SEAT SELECTION ══════════════ -->
+    <div id="page-seats" class="page">
+        <div class="page-inner">
+            <button class="btn-back" onclick="showPage('showtimes')">← Chọn suất chiếu khác</button>
+            <div class="screen-label">
+                <div class="screen-bar"></div>
+                <span>MÀN HÌNH</span>
+            </div>
+            <div class="seat-legend">
+                <div class="legend-item"><div class="seat-demo normal available"></div><span>Trống</span></div>
+                <div class="legend-item"><div class="seat-demo normal selected"></div><span>Đang chọn</span></div>
+                <div class="legend-item"><div class="seat-demo vip available"></div><span>VIP Trống</span></div>
+                <div class="legend-item"><div class="seat-demo vip selected"></div><span>VIP Đang chọn</span></div>
+                <div class="legend-item"><div class="seat-demo occupied"></div><span>Đã đặt</span></div>
+            </div>
+            <div class="seat-map-wrapper">
+                <div class="seat-map" id="seat-map">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+            <div class="booking-summary" id="booking-summary">
+                <div class="summary-info">
+                    <span id="summary-showtime"></span>
+                    <span class="summary-sep">|</span>
+                    <span id="summary-seats-label">Chưa chọn ghế nào</span>
+                </div>
+                <div class="summary-right">
+                    <div class="summary-total">
+                        <span>Tổng:</span>
+                        <strong id="summary-total-price">0 ₫</strong>
+                    </div>
+                    <button class="btn-confirm-booking" id="btn-confirm-booking" onclick="confirmBooking()" disabled>XÁC NHẬN ĐẶT VÉ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ PAGE: MY TICKETS ══════════════ -->
+    <div id="page-tickets" class="page">
+        <div class="page-inner">
+            <button class="btn-back" onclick="showPage('home')">← Quay lại</button>
+            <div class="section-header" style="margin-bottom:3rem">
+                <div class="section-line"></div>
+                <h2 class="section-title">Vé Của Tôi</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="tickets-list" id="tickets-list">
+                <!-- Loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ PAGE: SUCCESS ══════════════ -->
+    <div id="page-success" class="page">
+        <div class="success-container">
+            <div class="success-icon">✦</div>
+            <h2 class="success-title">Đặt Vé Thành Công!</h2>
+            <p class="success-msg" id="success-msg">Cảm ơn bạn đã đặt vé tại CINEMAX</p>
+            <div class="success-actions">
+                <button class="btn-hero" onclick="requireAuth('tickets')">XEM VÉ CỦA TÔI</button>
+                <button class="btn-outline" onclick="showPage('home')">TIẾP TỤC XEM PHIM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ PAGE: ADMIN ══════════════ -->
+    <div id="page-admin" class="page">
+        <div class="page-inner">
+            <button class="btn-back" onclick="showPage('home')">← Quay lại</button>
+            <div class="section-header" style="margin-bottom:2rem">
+                <div class="section-line"></div>
+                <h2 class="section-title">Hệ Thống Quản Trị</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" id="tab-btn-movies" onclick="switchAdminTab('movies')">QUẢN LÝ PHIM</button>
+                <button class="admin-tab" id="tab-btn-cinemas" onclick="switchAdminTab('cinemas')">QUẢN LÝ RẠP</button>
+            </div>
+
+            <!-- Tab: Movies -->
+            <div id="admin-tab-movies" class="admin-tab-content active">
+                <div class="admin-actions-bar">
+                    <button class="btn-hero" onclick="openMovieForm()">THÊM PHIM MỚI</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px">Poster</th>
+                                <th>Tên Phim</th>
+                                <th>Thời Lượng</th>
+                                <th>Ngày Khởi Chiếu</th>
+                                <th style="text-align: right">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-movies-list">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Cinemas -->
+            <div id="admin-tab-cinemas" class="admin-tab-content">
+                <div class="admin-actions-bar">
+                    <button class="btn-hero" onclick="openCinemaForm()">THÊM RẠP MỚI</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tên Rạp</th>
+                                <th>Địa Chỉ</th>
+                                <th style="text-align: right">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-cinemas-list">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ MODALS -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modal-login">
+    <div class="modal-box" id="modal-login-box">
+        <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+        <div class="modal-logo">CINEMAX</div>
+        <h2 class="modal-title">Đăng Nhập</h2>
+        <p class="modal-subtitle">Chào mừng trở lại</p>
+        <form id="form-login" onsubmit="doLogin(event)">
+            <div class="form-group">
+                <label class="form-label">TÊN ĐĂNG NHẬP</label>
+                <input type="text" id="login-username" class="form-input" placeholder="username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label class="form-label">MẬT KHẨU</label>
+                <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+            <div class="form-error hidden" id="login-error"></div>
+            <button type="submit" class="btn-form" id="login-submit-btn">ĐĂNG NHẬP</button>
+        </form>
+        <p class="modal-switch">Chưa có tài khoản? <a href="#" onclick="switchModal('modal-login','modal-register')">Đăng ký ngay</a></p>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="modal-register">
+    <div class="modal-box" id="modal-register-box">
+        <button class="modal-close" onclick="closeModal('modal-register')">✕</button>
+        <div class="modal-logo">CINEMAX</div>
+        <h2 class="modal-title">Đăng Ký</h2>
+        <p class="modal-subtitle">Tạo tài khoản miễn phí</p>
+        <form id="form-register" onsubmit="doRegister(event)">
+            <div class="form-group">
+                <label class="form-label">HỌ TÊN</label>
+                <input type="text" id="reg-fullname" class="form-input" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">TÊN ĐĂNG NHẬP</label>
+                <input type="text" id="reg-username" class="form-input" placeholder="username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label class="form-label">EMAIL</label>
+                <input type="email" id="reg-email" class="form-input" placeholder="email@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label class="form-label">SỐ ĐIỆN THOẠI</label>
+                <input type="tel" id="reg-phone" class="form-input" placeholder="0912 345 678">
+            </div>
+            <div class="form-group">
+                <label class="form-label">MẬT KHẨU</label>
+                <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label class="form-label">XÁC NHẬN MẬT KHẨU</label>
+                <input type="password" id="reg-password-confirm" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+            </div>
+            <div class="form-error hidden" id="register-error"></div>
+            <div class="form-success hidden" id="register-success"></div>
+            <button type="submit" class="btn-form" id="register-submit-btn">TẠO TÀI KHOẢN</button>
+        </form>
+        <p class="modal-switch">Đã có tài khoản? <a href="#" onclick="switchModal('modal-register','modal-login')">Đăng nhập</a></p>
+    </div>
+</div>
+
+<!-- BOOKING CONFIRM MODAL -->
+<div class="modal-overlay" id="modal-booking-confirm">
+    <div class="modal-box modal-box-wide">
+        <button class="modal-close" onclick="closeModal('modal-booking-confirm')">✕</button>
+        <h2 class="modal-title">Xác Nhận Đặt Vé</h2>
+        <div class="booking-confirm-details" id="booking-confirm-details"></div>
+        <div class="confirm-actions">
+            <button class="btn-outline" onclick="closeModal('modal-booking-confirm')">HỦY</button>
+            <button class="btn-form" id="btn-final-confirm" onclick="finalConfirmBooking()">ĐẶT VÉ</button>
+        </div>
+    </div>
+</div>
+
+<!-- MOVIE FORM MODAL -->
+<div class="modal-overlay" id="modal-movie">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('modal-movie')">✕</button>
+        <h2 class="modal-title" id="movie-modal-title">Thêm Phim Mới</h2>
+        <p class="modal-subtitle">Nhập thông tin chi tiết phim</p>
+        <form id="form-movie" onsubmit="saveMovie(event)">
+            <input type="hidden" id="movie-form-id">
+            <div class="form-group">
+                <label class="form-label">TÊN PHIM</label>
+                <input type="text" id="movie-form-title" class="form-input" placeholder="Tên phim" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">MÔ TẢ</label>
+                <textarea id="movie-form-desc" class="form-input" style="height:100px; resize:vertical; font-family:inherit;" placeholder="Mô tả tóm tắt nội dung phim" required></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">THỜI LƯỢNG (PHÚT)</label>
+                <input type="number" id="movie-form-duration" class="form-input" placeholder="120" required min="1">
+            </div>
+            <div class="form-group">
+                <label class="form-label">NGÀY KHỞI CHIẾU</label>
+                <input type="date" id="movie-form-release" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">POSTER URL</label>
+                <input type="url" id="movie-form-poster" class="form-input" placeholder="https://unsplash.com/...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">TRAILER URL</label>
+                <input type="url" id="movie-form-trailer" class="form-input" placeholder="https://youtube.com/...">
+            </div>
+            <button type="submit" class="btn-form" id="movie-submit-btn">LƯU THÔNG TIN</button>
+        </form>
+    </div>
+</div>
+
+<!-- CINEMA FORM MODAL -->
+<div class="modal-overlay" id="modal-cinema">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('modal-cinema')">✕</button>
+        <h2 class="modal-title">Thêm Rạp Mới</h2>
+        <p class="modal-subtitle">Nhập thông tin rạp chiếu</p>
+        <form id="form-cinema" onsubmit="saveCinema(event)">
+            <div class="form-group">
+                <label class="form-label">TÊN RẠP</label>
+                <input type="text" id="cinema-form-name" class="form-input" placeholder="CGV Vincom" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">ĐỊA CHỈ</label>
+                <input type="text" id="cinema-form-address" class="form-input" placeholder="Địa chỉ chi tiết" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">MÔ TẢ (TÙY CHỌN)</label>
+                <input type="text" id="cinema-form-description" class="form-input" placeholder="Mô tả ngắn về rạp">
+            </div>
+            <button type="submit" class="btn-form" id="cinema-submit-btn">TẠO RẠP</button>
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
